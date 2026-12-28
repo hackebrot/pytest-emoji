@@ -1,3 +1,16 @@
+from types import SimpleNamespace
+
+from pytest_emoji.plugin import pytest_report_teststatus
+
+
+def test_emoji_defers_to_custom_outcomes():
+    config = SimpleNamespace(option=SimpleNamespace(emoji=True))
+    report = SimpleNamespace(
+        when="call", outcome="rerun", passed=False, skipped=False, failed=False
+    )
+    assert pytest_report_teststatus(report, config) is None
+
+
 def test_emoji_disabled_by_default_verbose(testdir, emoji_tests):
     # create a temporary pytest test module
     testdir.makepyfile(emoji_tests)

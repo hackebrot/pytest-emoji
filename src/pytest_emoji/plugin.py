@@ -69,6 +69,9 @@ def pytest_report_teststatus(report, config):
             short, verbose = config.hook.pytest_emoji_skipped(config=config)
         elif report.failed:
             short, verbose = config.hook.pytest_emoji_failed(config=config)
+        else:
+            # Let the plugin that owns a custom outcome (e.g. rerun) report it.
+            return None
         return report.outcome, short, verbose
 
 
